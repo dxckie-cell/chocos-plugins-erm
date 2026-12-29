@@ -3,6 +3,12 @@ import type { ChangelogEntry } from '../../../shared/changelog'
 /** Newest first. Every version users got gets an entry; see shared/changelog.tsx. */
 export const CHANGELOG: ChangelogEntry[] = [
 	{
+		version: '2.0.6',
+		date: '2026-12-29',
+		title: 'Themed sliders',
+		changes: ['Sliders now use your theme’s colour.'],
+	},
+	{
 		version: '2.0.5',
 		date: '2026-12-29',
 		title: 'Slider fixes',

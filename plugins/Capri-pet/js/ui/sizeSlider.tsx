@@ -1,6 +1,7 @@
 import { SIZE, SIZE_STOPS, sizeLabel } from "../native"
 import { FieldRow } from "./fieldGroup"
 import { update } from "./state"
+import { Tokens } from "@valenced/discord/common/tokens"
 import { Design } from "@valenced/discord/design"
 import * as React from "react"
 import * as ReactNative from "react-native"
@@ -11,6 +12,11 @@ import * as ReactNative from "react-native"
  */
 export function Track({ value, min, max, onChange }: { value: number; min: number; max: number; onChange: (v: number) => void }) {
 	const { View, PanResponder } = ReactNative
+	const { useToken } = Design as any
+	const { colors } = (Tokens as any).default ?? Tokens
+	// The theme's own accent, so the slider matches its switches and buttons.
+	const fill = useToken(colors.CONTROL_PRIMARY_BACKGROUND_DEFAULT)
+	const rail = useToken(colors.SLIDER_TRACK_BACKGROUND)
 	const [width, setWidth] = React.useState(1)
 	const live = React.useRef({ width, min, max, onChange })
 	live.current = { width, min, max, onChange }
@@ -35,8 +41,8 @@ export function Track({ value, min, max, onChange }: { value: number; min: numbe
 	const ratio = Math.min(Math.max((value - min) / (max - min), 0), 1)
 	return (
 		<View onLayout={e => setWidth(e.nativeEvent.layout.width || 1)} style={{ height: 32, justifyContent: "center" }} {...pan.panHandlers}>
-			<View pointerEvents="none" style={{ height: 4, borderRadius: 2, backgroundColor: "#808080", opacity: 0.4 }} />
-			<View pointerEvents="none" style={{ position: "absolute", height: 4, borderRadius: 2, width: `${ratio * 100}%`, backgroundColor: "#ff9a5c" }} />
+			<View pointerEvents="none" style={{ height: 4, borderRadius: 2, backgroundColor: rail }} />
+			<View pointerEvents="none" style={{ position: "absolute", height: 4, borderRadius: 2, width: `${ratio * 100}%`, backgroundColor: fill }} />
 			<View pointerEvents="none" style={{ position: "absolute", left: `${ratio * 100}%`, marginLeft: -10, width: 20, height: 20, borderRadius: 10, backgroundColor: "#ffffff" }} />
 		</View>
 	)
